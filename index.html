@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f4f1e8">
+<title>Project Tara — a neVer studio cohort</title>
+<meta name="description" content="Project Tara by neVer studio: a 3-month cohort on video editing and content creation. Share your details and we'll reach out on WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#f4f1e8;--cream-2:#ece8db;--ink:#161812;--grey:#6d7064;
+  --sage:#92b07a;--sage-deep:#5f7a4a;--sage-dark:#2a331f;--panel:#1d241a;
+  --serif:'Instrument Serif',Georgia,serif;--sans:'Inter',-apple-system,sans-serif;
+  --bgimg:url('https://pub.hyperagent.com/api/published/pbf01M02932CS_CVVSKWHRT5RTPRZK/7aebf5b8-5242-47ff-aa6e-afe84f8be01e.png');
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow:hidden}
+::selection{background:var(--sage);color:var(--ink)}
+[hidden]{display:none!important}
+button,input,a{font:inherit;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--sage);outline-offset:3px}
+h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
+h1:focus,h2:focus{outline:none}
+em{font-style:italic;color:var(--sage)}
+
+.page{height:100svh;display:grid;grid-template-rows:auto 1fr;padding:0 14px max(14px,env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:max(14px,env(safe-area-inset-top)) 14px 14px}
+.logo img{height:28px;display:block}
+.by{font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--sage-deep);text-align:right}
+
+.panel{position:relative;border-radius:26px;overflow:hidden;background:var(--panel) var(--bgimg) center/cover no-repeat;display:grid;place-items:center;padding:clamp(22px,5vw,64px) clamp(18px,5vw,64px);min-height:0}
+.bgvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.12);z-index:0}
+.panel::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(20,26,16,.32) 0%,rgba(20,26,16,.22) 40%,rgba(16,20,12,.66) 100%)}
+.panel.dim::after{background:rgba(16,20,12,.62)}
+.panel.flowing{place-items:start center;padding-top:clamp(28px,11vh,120px)}
+.inner{position:relative;z-index:2;width:min(100%,560px);color:#fff}
+
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#fff;background:rgba(16,20,12,.38);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:9px 18px 9px 12px;border-radius:100px;box-shadow:inset 0 0 0 1px rgba(244,241,232,.22),0 8px 24px -12px rgba(0,0,0,.5)}
+.wheel{width:24px;height:24px;flex:0 0 auto;background:url('https://pub.hyperagent.com/api/published/pbf01M03D36PH_BJWN4NPGST0N9RKH/cs-wheel-green.png') center/contain no-repeat;animation:spin 14s linear infinite;filter:drop-shadow(0 1px 4px rgba(0,0,0,.45))}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+#start{text-align:center;display:flex;flex-direction:column;align-items:center}
+#start h1{font-size:clamp(44px,6.4vw,84px);line-height:1.04;margin:24px 0 18px}
+#start h1 .l{display:block}
+.sub{color:rgba(255,255,255,.9);font-size:17px;line-height:1.6;max-width:440px;margin:0 auto}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;margin-top:22px;color:rgba(244,241,232,.7);font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.facts span{display:inline-flex;align-items:center;gap:8px}.facts i{width:5px;height:5px;border-radius:50%;background:var(--sage)}
+.hint{color:rgba(244,241,232,.62);font-size:13px;margin-top:12px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:15px;font-weight:500;padding:15px 28px;border-radius:100px;border:none;cursor:pointer;text-decoration:none;transition:transform .25s cubic-bezier(.2,.6,.2,1),background .25s,box-shadow .25s}
+.btn .arr{transition:transform .25s}.btn:hover .arr{transform:translateX(4px)}
+.btn-sage{background:var(--sage);color:var(--ink)}
+.btn-sage:hover{background:#a3c18b;transform:translateY(-2px);box-shadow:0 12px 28px -10px rgba(95,122,74,.6)}
+.btn:disabled{opacity:.6;cursor:wait}
+#begin{margin-top:30px}
+.wide{width:100%}
+
+.progress{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+.back{color:rgba(244,241,232,.75);background:none;border:0;padding:6px 0;cursor:pointer;font-size:14px;flex:none}
+.back:hover{color:#fff}
+.bar{flex:1;height:3px;border-radius:3px;background:rgba(244,241,232,.2);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--sage);transition:width .35s ease}
+.count{font-size:12px;font-weight:600;letter-spacing:.14em;color:rgba(244,241,232,.7);flex:none}
+
+.kick{font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--sage);margin-bottom:8px}
+.step h2{font-size:clamp(36px,5vw,56px);line-height:1.05;margin-bottom:22px;text-wrap:balance}
+.field{margin-bottom:12px}
+input[type=text],input[type=tel],input[type=email]{width:100%;min-height:56px;padding:10px 20px;font-size:17px;color:#fff;background:rgba(16,20,12,.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:0;border-radius:16px;box-shadow:inset 0 0 0 1px rgba(244,241,232,.28);transition:box-shadow .2s}
+input:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--sage)}
+input::placeholder{color:rgba(244,241,232,.5)}
+.toggle{display:flex;align-items:center;gap:10px;font-size:15px;cursor:pointer;margin:4px 0 12px;user-select:none;color:rgba(255,255,255,.9)}
+.toggle input{width:20px;height:20px;accent-color:var(--sage)}
+.err{color:#ffd6a9;font-size:13.5px;min-height:20px;margin-bottom:10px}
+
+.chips{display:grid;gap:10px}.chips.two{grid-template-columns:1fr 1fr}
+.chip{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:56px;padding:0 22px;border-radius:100px;border:0;cursor:pointer;font-size:16px;font-weight:500;color:#fff;text-align:left;background:rgba(16,20,12,.42);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px rgba(244,241,232,.26);transition:background .2s,box-shadow .2s,transform .2s}
+.chip:hover{box-shadow:inset 0 0 0 1px rgba(244,241,232,.75);transform:translateY(-2px)}
+.chip .tick{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;opacity:0;background:var(--ink);color:var(--sage);transition:opacity .2s}
+.chip[aria-pressed=true]{background:var(--sage);color:var(--ink);box-shadow:none}
+.chip[aria-pressed=true] .tick{opacity:1}
+
+#done{text-align:center}
+.big-tick{width:68px;height:68px;border-radius:50%;margin:0 auto 22px;display:grid;place-items:center;background:var(--sage);color:var(--ink);font-size:28px;box-shadow:0 18px 40px -14px rgba(146,176,122,.7)}
+#done h2{font-size:clamp(40px,5.4vw,64px);line-height:1.04;margin-bottom:14px}
+
+.fade{animation:in .45s cubic-bezier(.2,.6,.2,1) both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+@media(max-width:600px){
+  .page{padding-inline:10px}header{padding-inline:8px}.logo img{height:24px}.by{font-size:9.5px;letter-spacing:.16em}
+  .panel{border-radius:22px}
+  #start h1{font-size:clamp(56px,16vw,80px)}.sub{font-size:15.5px}.facts{font-size:10.5px;gap:6px 12px;letter-spacing:.04em}
+  .chip,input[type=text],input[type=tel],input[type=email]{min-height:52px}
+}
+@media(max-height:700px){
+  #start h1{margin:16px 0 12px}#begin{margin-top:20px}.facts{margin-top:14px}
+  .progress{margin-bottom:16px}.step h2{margin-bottom:14px}
+  .chip,input[type=text],input[type=tel],input[type=email]{min-height:48px}.chips{gap:8px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.bgvid{display:none}}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <span class="logo"><img src="https://pub.hyperagent.com/api/published/pbf01KZHM3MZF_QYE8TQND8B5HCT46/never-logo-cropped.png" alt="neVer studio"></span>
+  <span class="by">A neVer studio cohort</span>
+</header>
+
+<main class="panel" id="panel">
+  <video class="bgvid" autoplay muted loop playsinline preload="auto" poster="https://pub.hyperagent.com/api/published/pbf01M02932CS_CVVSKWHRT5RTPRZK/7aebf5b8-5242-47ff-aa6e-afe84f8be01e.png" aria-hidden="true">
+    <source src="https://pub.hyperagent.com/api/published/pbf01M029E9ZF_QV55165P4GPMGKZN/forest-loop-slow.mp4" type="video/mp4">
+  </video>
+  <div class="inner">
+
+    <section class="fade" id="start" aria-labelledby="h-start">
+      <span class="eyebrow"><span class="wheel" aria-hidden="true"></span>neVer studio presents</span>
+      <h1 id="h-start" tabindex="-1"><span class="l">Project <em>Tara</em></span></h1>
+      <p class="sub">A 3-month cohort on video editing and content creation. Learn from creators who do this every week, with their own names on it.</p>
+      <div class="facts"><span><i></i>3 months</span><span><i></i>Video editing</span><span><i></i>Content creation</span></div>
+      <button class="btn btn-sage" type="button" id="begin">I'm interested <span class="arr">→</span></button>
+      <p class="hint">Takes about 30 seconds. Mostly taps.</p>
+    </section>
+
+    <form id="flow" novalidate hidden>
+      <div class="progress"><button type="button" class="back" id="back">← Back</button><div class="bar" aria-hidden="true"><i id="fill"></i></div><span class="count" id="count"></span></div>
+
+      <section class="step fade" data-step="name" aria-labelledby="q-name"><p class="kick">About you</p><h2 id="q-name" tabindex="-1">What's your <em>name?</em></h2>
+        <div class="field"><input type="text" id="name" autocomplete="name" placeholder="Full name" enterkeyhint="next" aria-describedby="e-name"></div>
+        <p class="err" id="e-name" aria-live="polite"></p><button class="btn btn-sage wide next" type="button">Next <span class="arr">→</span></button></section>
+
+      <section class="step fade" data-step="phone" aria-labelledby="q-phone" hidden><p class="kick">Contact</p><h2 id="q-phone" tabindex="-1">Your phone <em>number</em></h2>
+        <div class="field"><input type="tel" id="phone" autocomplete="tel" inputmode="tel" placeholder="10-digit mobile number" enterkeyhint="next" aria-describedby="e-phone"></div>
+        <label class="toggle"><input type="checkbox" id="same" checked> Same number on WhatsApp</label>
+        <div class="field" id="wa-wrap" hidden><input type="tel" id="whatsapp" inputmode="tel" placeholder="WhatsApp number" enterkeyhint="next" aria-label="WhatsApp number" aria-describedby="e-phone"></div>
+        <p class="err" id="e-phone" aria-live="polite"></p><button class="btn btn-sage wide next" type="button">Next <span class="arr">→</span></button></section>
+
+      <section class="step fade" data-step="email" aria-labelledby="q-email" hidden><p class="kick">Contact</p><h2 id="q-email" tabindex="-1">Your email <em>ID</em></h2>
+        <div class="field"><input type="email" id="email" autocomplete="email" inputmode="email" placeholder="you@example.com" enterkeyhint="next" aria-describedby="e-email"></div>
+        <p class="err" id="e-email" aria-live="polite"></p><button class="btn btn-sage wide next" type="button">Next <span class="arr">→</span></button></section>
+
+      <section class="step fade" data-step="occupation" aria-labelledby="q-occ" hidden><p class="kick">Tap one</p><h2 id="q-occ" tabindex="-1">What do you do <em>right now?</em></h2>
+        <div class="chips" data-field="occupation"></div></section>
+
+      <section class="step fade" data-step="laptop" aria-labelledby="q-lap" hidden><p class="kick">Tap one</p><h2 id="q-lap" tabindex="-1">Do you have a <em>laptop?</em></h2>
+        <div class="chips two" data-field="laptop"></div></section>
+
+      <section class="step fade" data-step="interest" aria-labelledby="q-int" hidden><p class="kick">Last one</p><h2 id="q-int" tabindex="-1">What interests you <em>more?</em></h2>
+        <div class="chips" data-field="interest"></div><p class="err" id="e-send" aria-live="polite"></p></section>
+    </form>
+
+    <section class="fade" id="done" aria-labelledby="h-done" hidden><div class="big-tick" aria-hidden="true">✓</div>
+      <h2 id="h-done" tabindex="-1">You're on the list, <em id="first"></em>.</h2>
+      <p class="sub">Thanks for your interest in Project Tara. Our team will message you on WhatsApp soon with all the details.</p></section>
+
+  </div>
+</main>
+</div>
+<script>
+{
+// Paste your Google Apps Script web app URL here (see apps-script.gs).
+const ENDPOINT = '';
+
+const OPTIONS = {
+  occupation: ['Student', 'Job / Employee', 'Freelancer', 'Business owner', 'Other'],
+  laptop: ['Yes', 'No'],
+  interest: ['Video editing', 'Content creation', 'Both']
+};
+const STEPS = ['name', 'phone', 'email', 'occupation', 'laptop', 'interest'];
+const data = {};
+let at = 0, sending = false;
+
+const $ = id => document.getElementById(id);
+const flow = $('flow'), panel = $('panel'), steps = [...flow.querySelectorAll('.step')];
+
+document.querySelectorAll('.chips').forEach(box => {
+  const f = box.dataset.field;
+  box.innerHTML = OPTIONS[f].map(o => `<button type="button" class="chip" aria-pressed="false" data-v="${o}">${o}<span class="tick" aria-hidden="true">✓</span></button>`).join('');
+  box.addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b || sending) return;
+    box.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b));
+    data[f] = b.dataset.v;
+    setTimeout(() => at === STEPS.length - 1 ? submit() : go(at + 1), 240);
+  });
+});
+
+function show(id) {
+  for (const s of ['start', 'done']) $(s).hidden = s !== id;
+  flow.hidden = id !== 'flow';
+  panel.classList.toggle('dim', id !== 'start');
+  panel.classList.toggle('flowing', id === 'flow');
+}
+function go(i) {
+  at = i;
+  show('flow');
+  steps.forEach((s, n) => s.hidden = n !== i);
+  $('fill').style.width = ((i + 1) / STEPS.length * 100) + '%';
+  $('count').textContent = (i + 1) + ' / ' + STEPS.length;
+  const s = steps[i], inp = s.querySelector('input[type=text],input[type=tel],input[type=email]');
+  (inp || s.querySelector('h2')).focus({ preventScroll: true });
+}
+
+const digits = v => v.replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, '');
+const checks = {
+  name() { const v = $('name').value.trim(); if (v.length < 2) return 'Please enter your name.'; data.name = v; },
+  phone() {
+    const p = digits($('phone').value); if (p.length !== 10) return 'Please enter a 10-digit mobile number.';
+    const w = $('same').checked ? p : digits($('whatsapp').value);
+    if (w.length !== 10) return 'Please enter a 10-digit WhatsApp number.';
+    data.phone = p; data.whatsapp = w;
+  },
+  email() { const v = $('email').value.trim(); if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return 'Please enter a valid email ID.'; data.email = v; }
+};
+function next() {
+  const k = STEPS[at]; if (!checks[k]) return;
+  const bad = checks[k]();
+  $('e-' + k).textContent = bad || '';
+  if (!bad) go(at + 1);
+}
+
+$('begin').addEventListener('click', () => go(0));
+$('back').addEventListener('click', () => at === 0 ? show('start') : go(at - 1));
+flow.querySelectorAll('.next').forEach(b => b.addEventListener('click', next));
+flow.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input:not([type=checkbox])')) { e.preventDefault(); next(); } });
+flow.addEventListener('submit', e => e.preventDefault());
+$('same').addEventListener('change', e => { $('wa-wrap').hidden = e.target.checked; if (!e.target.checked) $('whatsapp').focus(); });
+
+async function submit() {
+  sending = true;
+  const q = new URLSearchParams(location.search);
+  const payload = { ...data, source: q.get('utm_source') || q.get('src') || 'instagram', page: location.href.split('#')[0] };
+  try {
+    if (ENDPOINT) await fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(payload) });
+    else console.warn('ENDPOINT not set - submission not saved', payload);
+    $('first').textContent = data.name.split(' ')[0];
+    show('done'); $('h-done').focus({ preventScroll: true });
+  } catch (err) {
+    $('e-send').textContent = 'Could not send. Check your internet and tap again.';
+  } finally { sending = false; }
+}
+}
+</script>
+</body>
+</html>
