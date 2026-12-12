@@ -30,6 +30,7 @@ em{font-style:italic;color:var(--sage)}
 .page{height:100svh;display:grid;grid-template-rows:auto 1fr;padding:0 14px max(14px,env(safe-area-inset-bottom))}
 header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:max(14px,env(safe-area-inset-top)) 14px 14px}
 .logo img{height:28px;display:block}
+.by-short{display:none}
 .by{font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--sage-deep);text-align:right}
 
 .panel{position:relative;border-radius:26px;overflow:hidden;background:var(--panel) var(--bgimg) center/cover no-repeat;display:grid;place-items:center;padding:clamp(22px,5vw,64px) clamp(18px,5vw,64px);min-height:0}
@@ -93,7 +94,7 @@ input::placeholder{color:rgba(244,241,232,.5)}
 
 @media(max-width:600px){
   .page{padding-inline:10px}header{padding-inline:8px}.logo img{height:24px}.by{font-size:9.5px;letter-spacing:.16em}
-  .panel{border-radius:22px}
+  .panel{border-radius:22px}.by-full{display:none}.by-short{display:inline}
   #start h1{font-size:clamp(56px,16vw,80px)}.sub{font-size:15.5px}.facts{font-size:10.5px;gap:6px 12px;letter-spacing:.04em}
   .chip,input[type=text],input[type=tel],input[type=email]{min-height:52px}
 }
@@ -109,7 +110,7 @@ input::placeholder{color:rgba(244,241,232,.5)}
 <div class="page">
 <header>
   <span class="logo"><img src="https://pub.hyperagent.com/api/published/pbf01KZHM3MZF_QYE8TQND8B5HCT46/never-logo-cropped.png" alt="neVer studio"></span>
-  <span class="by">A 3-month paid program by neVer studio</span>
+  <span class="by"><span class="by-full">A 3-month paid program by neVer studio</span><span class="by-short">3-month paid program</span></span>
 </header>
 
 <main class="panel" id="panel">
