@@ -85,6 +85,16 @@ input::placeholder{color:rgba(244,241,232,.5)}
 .chip[aria-pressed=true]{background:var(--sage);color:var(--ink);box-shadow:none}
 .chip[aria-pressed=true] .tick{opacity:1}
 
+.plans{gap:10px}
+.chip.plan{display:grid;gap:2px;border-radius:20px;padding:14px 46px 14px 20px;position:relative;min-height:0}
+.chip.plan .tick{position:absolute;top:14px;right:14px}
+.pl-top{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600}
+.pop{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;background:var(--sage);color:var(--ink);border-radius:100px;padding:3px 10px}
+.chip[aria-pressed=true] .pop{background:var(--ink);color:var(--sage)}
+.pl-price{font-family:var(--serif);font-size:26px;line-height:1.1}
+.pl-price s{font-family:var(--sans);font-size:14px;opacity:.6;margin-right:6px}
+.pl-line{font-size:14px;line-height:1.4;opacity:.85}
+#call{margin-top:26px}
 #done{text-align:center}
 .big-tick{width:68px;height:68px;border-radius:50%;margin:0 auto 22px;display:grid;place-items:center;background:var(--sage);color:var(--ink);font-size:28px;box-shadow:0 18px 40px -14px rgba(146,176,122,.7)}
 #done h2{font-size:clamp(40px,5.4vw,64px);line-height:1.04;margin-bottom:14px}
@@ -99,6 +109,7 @@ input::placeholder{color:rgba(244,241,232,.5)}
   .chip,input[type=text],input[type=tel],input[type=email]{min-height:52px}
 }
 @media(max-height:700px){
+  .chip.plan{padding:10px 42px 10px 18px}.pl-price{font-size:22px}.pl-line{font-size:13px}
   #start h1{margin:16px 0 12px}.hero-logo{width:130px;margin-bottom:12px}#begin{margin-top:20px}.facts{margin-top:14px}
   .progress{margin-bottom:16px}.step h2{margin-bottom:14px}
   .chip,input[type=text],input[type=tel],input[type=email]{min-height:48px}.chips{gap:8px}
@@ -152,13 +163,18 @@ input::placeholder{color:rgba(244,241,232,.5)}
       <section class="step fade" data-step="laptop" aria-labelledby="q-lap" hidden><p class="kick">Tap one</p><h2 id="q-lap" tabindex="-1">Do you have a <em>laptop?</em></h2>
         <div class="chips two" data-field="laptop"></div></section>
 
-      <section class="step fade" data-step="interest" aria-labelledby="q-int" hidden><p class="kick">Last one</p><h2 id="q-int" tabindex="-1">What interests you <em>more?</em></h2>
-        <div class="chips" data-field="interest"></div><p class="err" id="e-send" aria-live="polite"></p></section>
+      <section class="step fade" data-step="interest" aria-labelledby="q-int" hidden><p class="kick">Tap one</p><h2 id="q-int" tabindex="-1">What interests you <em>more?</em></h2>
+        <div class="chips" data-field="interest"></div></section>
+
+      <section class="step fade" data-step="plan" aria-labelledby="q-plan" hidden><p class="kick">Last one</p><h2 id="q-plan" tabindex="-1">Which plan would you <em>like to join?</em></h2>
+        <div class="chips plans" data-field="plan"></div><p class="err" id="e-send" aria-live="polite"></p></section>
     </form>
 
     <section class="fade" id="done" aria-labelledby="h-done" hidden><div class="big-tick" aria-hidden="true">✓</div>
       <h2 id="h-done" tabindex="-1">You're on the list, <em id="first"></em>.</h2>
-      <p class="sub">Thanks for your interest in Project Tara. Our team will message you on WhatsApp soon with all the details.</p></section>
+      <p class="sub">Thanks for your interest in Project Tara. Our team will message you on WhatsApp soon with all the details.</p>
+      <a class="btn btn-sage" id="call" href="https://calendly.com/neveryash/call-with-neverstudio" target="_blank" rel="noopener noreferrer">Book a call <span class="arr">→</span></a>
+      <p class="hint">Not sure which plan fits? We'll help you pick on the call.</p></section>
 
   </div>
 </main>
@@ -171,9 +187,14 @@ const ENDPOINT = 'https://script.google.com/macros/s/AKfycbylJxbpTUXuUD5W44wEm7_
 const OPTIONS = {
   occupation: ['Student', 'Job / Employee', 'Freelancer', 'Business owner', 'Other'],
   laptop: ['Yes', 'No'],
-  interest: ['Video editing', 'Content creation', 'Both']
+  interest: ['Video editing', 'Content creation', 'Both'],
+  plan: [
+    { v: 'Pro (₹7,999)', name: 'Pro', tag: 'Most popular', was: '₹14,999', price: '₹7,999', line: 'The live program: two classes a week with dedicated mentors.' },
+    { v: 'Master (₹14,999)', name: 'Master', was: '₹23,999', price: '₹14,999', line: 'Everything in Pro, plus 1:1 mentoring and placement support.' },
+    { v: 'Not sure yet', name: 'Not sure yet', line: 'Help me pick the right plan on a call.' }
+  ]
 };
-const STEPS = ['name', 'phone', 'email', 'occupation', 'laptop', 'interest'];
+const STEPS = ['name', 'phone', 'email', 'occupation', 'laptop', 'interest', 'plan'];
 const data = {};
 let at = 0, sending = false;
 
@@ -182,7 +203,10 @@ const flow = $('flow'), panel = $('panel'), steps = [...flow.querySelectorAll('.
 
 document.querySelectorAll('.chips').forEach(box => {
   const f = box.dataset.field;
-  box.innerHTML = OPTIONS[f].map(o => `<button type="button" class="chip" aria-pressed="false" data-v="${o}">${o}<span class="tick" aria-hidden="true">✓</span></button>`).join('');
+  const tick = '<span class="tick" aria-hidden="true">✓</span>';
+  box.innerHTML = OPTIONS[f].map(o => typeof o === 'string'
+    ? `<button type="button" class="chip" aria-pressed="false" data-v="${o}">${o}${tick}</button>`
+    : `<button type="button" class="chip plan" aria-pressed="false" data-v="${o.v}"><span class="pl-top">${o.name}${o.tag ? `<span class="pop">${o.tag}</span>` : ''}</span>${o.price ? `<span class="pl-price"><s>${o.was}</s>${o.price}</span>` : ''}<span class="pl-line">${o.line}</span>${tick}</button>`).join('');
   box.addEventListener('click', e => {
     const b = e.target.closest('.chip'); if (!b || sending) return;
     box.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b));
